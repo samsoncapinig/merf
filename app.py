@@ -96,6 +96,15 @@ Teaching Related: {data['Teaching Related']}
         server.login(sender, password)
         server.send_message(msg)
 
+# 🔹 CONFIRMATION MESSAGE
+@st.dialog("📅 Monitoring Schedule Confirmation")
+def success_dialog(training_title, venue, qame):
+    st.success("Your activity is scheduled for monitoring.")
+    st.write(f"**Training Title:** {training_title}")
+    st.write(f"**Venue:** {venue}")
+    st.write(f"**Assigned QAME Associate:** {qame}")
+    st.write("Thank you for your submission!")
+
 
 # 🔹 UI FORM
 st.image("logo.gif", width=1400)
@@ -181,9 +190,16 @@ if st.button("Submit MERF"):
     ])
 
     # ✅ Send email WITH attachments
-    send_email_notification(data_dict, memo_file, matrix_file)
+send_email_notification(data_dict, memo_file, matrix_file)
 
-    st.success("✅ MERF submitted successfully!")
+# ✅ Show popup only after successful submission
+success_dialog(
+    training_title,
+    venue,
+    qame_other
+)
+
+st.balloons()
 
 # ==========================
 # MERF CALENDAR DASHBOARD
