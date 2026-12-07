@@ -8,6 +8,8 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.mime.base import MIMEBase
 from email import encoders
+import pandas as pd
+from streamlit_calendar import calendar
 
 # 🔹 GOOGLE SHEETS
 def save_to_google_sheet(data):
