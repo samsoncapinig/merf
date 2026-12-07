@@ -197,8 +197,6 @@ success_dialog()
 
 st.balloons()
 
-)
-
 # ==========================
 # MERF CALENDAR DASHBOARD
 # ==========================
