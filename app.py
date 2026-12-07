@@ -79,7 +79,7 @@ Teaching Related: {data['Teaching Related']}
 
 # 🔹 UI FORM
 st.image("logo.gif", width=1400)
-st.title("MERF - Monitoring and Evaluation Request Form")
+st.title("Monitoring and Evaluation Request Form (MERF)")
 
 program_owner = st.text_input("Program Owner")
 training_title = st.text_input("Training Title")
