@@ -189,15 +189,15 @@ if st.button("Submit MERF"):
         matrix_name
     ])
 
-    # ✅ Send email WITH attachments
-send_email_notification(data_dict, memo_file, matrix_file)
+# ✅ Send email WITH attachments
+    send_email_notification(data_dict, memo_file, matrix_file)
 
 # ✅ Show popup only after successful submission
-success_dialog(
-    training_title,
-    venue,
-    qame_other
-)
+   success_dialog(
+      training_title,
+      venue,
+      qame_other
+   )
 
 st.balloons()
 
