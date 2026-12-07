@@ -107,8 +107,8 @@ if qame_selected == "Others":
 else:
     qame_other = qame_selected
 
-memo_file = st.file_uploader("Upload Signed Memorandum", type=["pdf", "docx"])
-matrix_file = st.file_uploader("Upload Activity Matrix", type=["pdf", "docx", "xlsx"])
+memo_file = st.file_uploader("Upload Signed Memorandum", type=["pdf", "jpg", "docx", "xlsx"])
+matrix_file = st.file_uploader("Upload Activity Matrix", type=["pdf", "jpg", "docx", "xlsx"])
 
 st.subheader("Number of Participants")
 teaching = st.number_input("Teaching", min_value=0)
