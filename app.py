@@ -189,33 +189,11 @@ if st.button("Submit MERF"):
         matrix_name
     ])
 
-    if "submitted" not in st.session_state:
-        st.session_state.submitted = False
-    
     # ✅ Send email WITH attachments
     send_email_notification(data_dict, memo_file, matrix_file)
-    
-    st.session_state.submitted = True
 
-   # ✅ Show popup only after successful submission
-    success_dialog(
-        training_title,
-        venue,
-        qame_other
-    )
+    st.success("✅ MERF submitted successfully!")
 
-st.balloons()
-
-if st.session_state.submitted:
-
-    st.balloons()
-
-    st.success(
-        "✅ Your activity is scheduled for monitoring. Thank you!"
-    )
-
-    # Reset so it only appears once
-    st.session_state.submitted = False
 
 # ==========================
 # MERF CALENDAR DASHBOARD
