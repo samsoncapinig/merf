@@ -184,13 +184,10 @@ if st.button("Submit MERF"):
 
     st.session_state.show_success = True
 
-if st.session_state.show_success:
+    if "balloons_shown" not in st.session_state:
+        st.balloons()
+        st.session_state.balloons_shown = True
 
-    st.success("""
-    ✅ Your activity is scheduled for monitoring.
-
-    Thank you for your submission!
-    """)
 
 
 # ==========================
