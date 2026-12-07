@@ -185,13 +185,13 @@ if st.button("Submit MERF"):
 
     st.balloons()
 
-st.info("""
-### ✅ Submission Successful!
+    st.info("""
+    ### ✅ Submission Successful!
 
-Your activity is scheduled for monitoring.
+    Your activity is scheduled for monitoring.
 
-Thank you for using the Monitoring and Evaluation Request Form (MERF).
-""")
+    Thank you for using the Monitoring and Evaluation Request Form (MERF).
+    """)
 
 success_dialog()
 
