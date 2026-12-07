@@ -8,6 +8,8 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.mime.base import MIMEBase
 from email import encoders
+from streamlit_calendar import calendar
+import pandas as pd
 
 # 🔹 GOOGLE SHEETS
 def save_to_google_sheet(data):
@@ -20,6 +22,38 @@ def save_to_google_sheet(data):
     client = gspread.authorize(creds)
     sheet = client.open_by_key("1EZGjn7SX1MhFls_RV4LRt0lhHa1tvOdvK7w2LqUUVLE").sheet1
     sheet.append_row(data)
+
+# 🔹 CALENDAR
+def get_activities():
+
+    SCOPES = ['https://www.googleapis.com/auth/spreadsheets']
+
+    creds = service_account.Credentials.from_service_account_info(
+        st.secrets["gcp_service_account"],
+        scopes=SCOPES
+    )
+
+    client = gspread.authorize(creds)
+
+    sheet = client.open_by_key(
+        "1EZGjn7SX1MhFls_RV4LRt0lhHa1tvOdvK7w2LqUUVLE"
+    ).sheet1
+
+    return sheet.get_all_records()
+
+events = []
+
+for row in get_activities():
+
+    events.append({
+        "title": row["Training Title"],
+        "start": row["Start Date"],
+        "end": row["End Date"]
+    })
+
+calendar(events=events)
+
+calendar(events=events)
 
 
 # 🔹 EMAIL FUNCTION (WITH ATTACHMENTS ✅)
@@ -164,6 +198,35 @@ if st.button("Submit MERF"):
     send_email_notification(data_dict, memo_file, matrix_file)
 
     st.success("✅ MERF submitted successfully!")
+
+# 🔹 ANALYTICS DASHBOARD
+df = pd.DataFrame(get_activities())
+df['Start Date'] = pd.to_datetime(df['Start Date'])
+today = pd.Timestamp.today()
+week_count = len(
+    df[
+      df['Start Date'].dt.isocalendar().week ==
+      today.isocalendar().week
+    ]
+)
+month_count = len(
+    df[
+      df['Start Date'].dt.month ==
+      today.month
+    ]
+)
+quarter_count = len(
+    df[
+      df['Start Date'].dt.quarter ==
+      today.quarter
+    ]
+)
+year_count = len(
+    df[
+      df['Start Date'].dt.year ==
+      today.year
+    ]
+)
 
 # =============================
 # FOOTER
