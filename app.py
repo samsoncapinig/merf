@@ -23,6 +23,25 @@ def save_to_google_sheet(data):
     sheet = client.open_by_key("1EZGjn7SX1MhFls_RV4LRt0lhHa1tvOdvK7w2LqUUVLE").sheet1
     sheet.append_row(data)
 
+import pandas as pd
+
+def load_sheet_data():
+    SCOPES = ['https://www.googleapis.com/auth/spreadsheets']
+
+    creds = service_account.Credentials.from_service_account_info(
+        st.secrets["gcp_service_account"],
+        scopes=SCOPES
+    )
+
+    client = gspread.authorize(creds)
+
+    sheet = client.open_by_key(
+        "1EZGjn7SX1MhFls_RV4LRt0lhHa1tvOdvK7w2LqUUVLE"
+    ).sheet1
+
+    data = sheet.get_all_records()
+
+    return pd.DataFrame(data)
 
 # 🔹 EMAIL FUNCTION (WITH ATTACHMENTS ✅)
 def send_email_notification(data, memo_file=None, matrix_file=None):
