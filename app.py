@@ -161,11 +161,31 @@ if st.button("Submit MERF"):
         memo_name,
         matrix_name
     ])
+    def load_sheet_data():
+    SCOPES = ['https://www.googleapis.com/auth/spreadsheets']
 
+    creds = service_account.Credentials.from_service_account_info(
+        st.secrets["gcp_service_account"],
+        scopes=SCOPES
+    )
+
+    client = gspread.authorize(creds)
+
+    sheet = client.open_by_key(
+        "1EZGjn7SX1MhFls_RV4LRt0lhHa1tvOdvK7w2LqUUVLE"
+    ).sheet1
+
+    records = sheet.get_all_records()
+
+    return pd.DataFrame(records)
     # ✅ Send email WITH attachments
     send_email_notification(data_dict, memo_file, matrix_file)
 
     st.success("✅ MERF submitted successfully!")
+
+st.divider()
+st.header("📅 MERF Calendar Dashboard")
+
 
 # =============================
 # FOOTER
