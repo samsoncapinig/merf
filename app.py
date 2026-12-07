@@ -183,19 +183,7 @@ if st.button("Submit MERF"):
     # ✅ Send email WITH attachments
     send_email_notification(data_dict, memo_file, matrix_file)
 
-    st.balloons()
-
-    st.info("""
-    ### ✅ Submission Successful!
-
-    Your activity is scheduled for monitoring.
-
-    Thank you for using the Monitoring and Evaluation Request Form (MERF).
-    """)
-
-success_dialog()
-
-st.balloons()
+    st.success("✅ MERF submitted successfully!")
 
 # ==========================
 # MERF CALENDAR DASHBOARD
