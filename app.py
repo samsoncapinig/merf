@@ -1,5 +1,6 @@
 # 🔹 IMPORTS
 import streamlit as st
+import pandas as pd
 from datetime import datetime
 import gspread
 from google.oauth2 import service_account
@@ -8,7 +9,7 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.mime.base import MIMEBase
 from email import encoders
-import pandas as pd
+
 
 # 🔹 GOOGLE SHEETS
 def save_to_google_sheet(data):
@@ -175,23 +176,67 @@ st.header("📅 MERF Calendar Dashboard")
 
 try:
 
-    def load_sheet_data():
-    SCOPES = ['https://www.googleapis.com/auth/spreadsheets']
+    df = load_sheet_data()
 
-    creds = service_account.Credentials.from_service_account_info(
-        st.secrets["gcp_service_account"],
-        scopes=SCOPES
+    events = []
+
+    for _, row in df.iterrows():
+
+        try:
+
+            date_text = str(row["Dates"])
+
+            if "to" in date_text:
+
+                start_str, end_str = date_text.split("to")
+
+                start_date = datetime.strptime(
+                    start_str.strip(),
+                    "%B %d, %Y"
+                )
+
+                end_date = datetime.strptime(
+                    end_str.strip(),
+                    "%B %d, %Y"
+                )
+
+            else:
+
+                start_date = datetime.strptime(
+                    date_text.strip(),
+                    "%B %d, %Y"
+                )
+
+                end_date = start_date
+
+            events.append({
+                "title": row["Training Title"],
+                "start": start_date.strftime("%Y-%m-%d"),
+                "end": end_date.strftime("%Y-%m-%d")
+            })
+
+        except:
+            pass
+
+    calendar_options = {
+        "initialView": "dayGridMonth",
+        "headerToolbar": {
+            "left": "prev,next today",
+            "center": "title",
+            "right": "dayGridMonth,timeGridWeek,listWeek"
+        },
+        "height": 700
+    }
+
+    calendar(
+        events=events,
+        options=calendar_options,
+        key="merf_calendar"
     )
 
-    client = gspread.authorize(creds)
+except Exception as e:
 
-    sheet = client.open_by_key(
-        "1EZGjn7SX1MhFls_RV4LRt0lhHa1tvOdvK7w2LqUUVLE"
-    ).sheet1
-
-    data = sheet.get_all_records()
-
-    return pd.DataFrame(data)
+    st.error(f"Calendar Error: {e}")
 
 # =============================
 # FOOTER
