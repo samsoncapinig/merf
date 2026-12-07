@@ -183,10 +183,25 @@ if st.button("Submit MERF"):
     # ✅ Send email WITH attachments
     send_email_notification(data_dict, memo_file, matrix_file)
 
-    st.balloons()
+    @st.dialog("📅 Monitoring Schedule Confirmation")
+def success_dialog():
+    st.success("Your activity is scheduled for monitoring.")
+    st.write(
+        f"""
+        **Training Title:** {training_title}
 
-st.success(
-    "✅ Your activity is scheduled for monitoring. Thank you!"
+        **Venue:** {venue}
+
+        **Assigned QAME Associate:** {qame_other}
+
+        Thank you for your submission.
+        """
+    )
+
+success_dialog()
+
+st.balloons()
+
 )
 
 # ==========================
