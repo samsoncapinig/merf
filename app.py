@@ -189,6 +189,9 @@ if st.button("Submit MERF"):
         matrix_name
     ])
 
+    if "submitted" not in st.session_state:
+        st.session_state.submitted = False
+    
     # ✅ Send email WITH attachments
     send_email_notification(data_dict, memo_file, matrix_file)
 
