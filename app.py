@@ -181,33 +181,22 @@ if st.button("Submit MERF"):
         matrix_name
     ])
 
-# ✅ Send email WITH attachments
-send_email_notification(data_dict, memo_file, matrix_file)
+    # ✅ Send email WITH attachments
+    send_email_notification(data_dict, memo_file, matrix_file)
 
-# ✅ Store submission status
-st.session_state.submission_success = True
+    # ✅ Show persistent notification
+    st.session_state.submission_success = True
 
-if st.session_state.submission_success:
+    # ✅ Persistent Success Message
+    if st.session_state.submission_success:
 
-    st.markdown("""
-    <div style="
-        background-color:#d4edda;
-        border-left:8px solid #28a745;
-        padding:20px;
-        border-radius:10px;
-        margin-bottom:20px;
-    ">
-        <h3 style="color:#155724;margin-top:0;">
-            ✅ Monitoring Schedule Confirmation
-        </h3>
-        <p style="color:#155724;font-size:18px;">
-            Your activity is scheduled for monitoring.
-        </p>
-        <p style="color:#155724;">
-            Thank you for using the Monitoring and Evaluation Request Form (MERF).
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+        st.success("""
+    📅 Monitoring Schedule Confirmation
+
+    ✅ Your activity is scheduled for monitoring.
+
+    Thank you for your submission!
+    """)
 
 
 # ==========================
