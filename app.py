@@ -8,8 +8,6 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.mime.base import MIMEBase
 from email import encoders
-import pandas as pd
-from streamlit_calendar import calendar
 
 # 🔹 GOOGLE SHEETS
 def save_to_google_sheet(data):
@@ -81,7 +79,7 @@ Teaching Related: {data['Teaching Related']}
 
 # 🔹 UI FORM
 st.image("logo.gif", width=1400)
-st.title("Monitoring and Evaluation Request Form (MERF)")
+st.title("MERF - Monitoring and Evaluation Request Form")
 
 program_owner = st.text_input("Program Owner")
 training_title = st.text_input("Training Title")
@@ -109,8 +107,8 @@ if qame_selected == "Others":
 else:
     qame_other = qame_selected
 
-memo_file = st.file_uploader("Upload Signed Memorandum", type=["pdf", "jpg", "png", "docx", "xlsx"])
-matrix_file = st.file_uploader("Upload Activity Matrix", type=["pdf", "jpg", "png", "docx", "xlsx"])
+memo_file = st.file_uploader("Upload Signed Memorandum", type=["pdf", "docx"])
+matrix_file = st.file_uploader("Upload Activity Matrix", type=["pdf", "docx", "xlsx"])
 
 st.subheader("Number of Participants")
 teaching = st.number_input("Teaching", min_value=0)
@@ -162,77 +160,10 @@ if st.button("Submit MERF"):
         matrix_name
     ])
 
-# ==========================
-# MERF CALENDAR DASHBOARD
-# ==========================
+    # ✅ Send email WITH attachments
+    send_email_notification(data_dict, memo_file, matrix_file)
 
-st.divider()
-st.header("📅 MERF Calendar Dashboard")
-
-try:
-
-    df = load_sheet_data()
-
-    events = []
-
-    for _, row in df.iterrows():
-
-        try:
-
-            date_text = str(row["Dates"])
-
-            if "to" in date_text:
-
-                start_str, end_str = date_text.split("to")
-
-                start_date = datetime.strptime(
-                    start_str.strip(),
-                    "%B %d, %Y"
-                )
-
-                end_date = datetime.strptime(
-                    end_str.strip(),
-                    "%B %d, %Y"
-                )
-
-            else:
-
-                start_date = datetime.strptime(
-                    date_text.strip(),
-                    "%B %d, %Y"
-                )
-
-                end_date = start_date
-
-            events.append({
-                "title": row["Training Title"],
-                "start": start_date.strftime("%Y-%m-%d"),
-                "end": end_date.strftime("%Y-%m-%d")
-            })
-
-        except:
-            pass
-
-    calendar_options = {
-        "initialView": "dayGridMonth",
-        "headerToolbar": {
-            "left": "prev,next today",
-            "center": "title",
-            "right": "dayGridMonth,timeGridWeek,listWeek"
-        },
-        "height": 700
-    }
-
-    calendar(
-        events=events,
-        options=calendar_options,
-        key="merf_calendar"
-    )
-
-except Exception as e:
-
-    st.error(f"Calendar Error: {e}")
-
+    st.success("✅ MERF submitted successfully!")
 
 # =============================
 # FOOTER
