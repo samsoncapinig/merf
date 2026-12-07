@@ -172,7 +172,7 @@ if st.button("Submit MERF"):
 # ==========================
 
 st.divider()
-st.header("📅 MERF Calendar Dashboard")
+st.header("📅 Calendar Dashboard")
 
 try:
 
