@@ -1,6 +1,5 @@
 # 🔹 IMPORTS
 import streamlit as st
-import pandas as pd
 from datetime import datetime
 import gspread
 from google.oauth2 import service_account
@@ -9,10 +8,6 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.mime.base import MIMEBase
 from email import encoders
-from streamlit_calendar import calendar
-
-if "submission_success" not in st.session_state:
-    st.session_state.submission_success = False
 
 # 🔹 GOOGLE SHEETS
 def save_to_google_sheet(data):
@@ -26,23 +21,6 @@ def save_to_google_sheet(data):
     sheet = client.open_by_key("1EZGjn7SX1MhFls_RV4LRt0lhHa1tvOdvK7w2LqUUVLE").sheet1
     sheet.append_row(data)
 
-def load_sheet_data():
-    SCOPES = ['https://www.googleapis.com/auth/spreadsheets']
-
-    creds = service_account.Credentials.from_service_account_info(
-        st.secrets["gcp_service_account"],
-        scopes=SCOPES
-    )
-
-    client = gspread.authorize(creds)
-
-    sheet = client.open_by_key(
-        "1EZGjn7SX1MhFls_RV4LRt0lhHa1tvOdvK7w2LqUUVLE"
-    ).sheet1
-
-    data = sheet.get_all_records()
-
-    return pd.DataFrame(data)
 
 # 🔹 EMAIL FUNCTION (WITH ATTACHMENTS ✅)
 def send_email_notification(data, memo_file=None, matrix_file=None):
@@ -97,6 +75,7 @@ Teaching Related: {data['Teaching Related']}
     with smtplib.SMTP_SSL('smtp.gmail.com', 465) as server:
         server.login(sender, password)
         server.send_message(msg)
+
 
 # 🔹 UI FORM
 st.image("logo.gif", width=1400)
@@ -184,20 +163,7 @@ if st.button("Submit MERF"):
     # ✅ Send email WITH attachments
     send_email_notification(data_dict, memo_file, matrix_file)
 
-    # ✅ Show persistent notification
-    st.session_state.submission_success = True
-
-    # ✅ Persistent Success Message
-    if st.session_state.submission_success:
-
-        st.success("""
-    📅 Monitoring Schedule Confirmation
-
-    ✅ Your activity is scheduled for monitoring.
-
-    Thank you for your submission!
-    """)
-
+    st.success("✅ MERF submitted successfully!")
 
 # ==========================
 # MERF CALENDAR DASHBOARD
@@ -269,6 +235,7 @@ try:
 except Exception as e:
 
     st.error(f"Calendar Error: {e}")
+
 
 # =============================
 # FOOTER
