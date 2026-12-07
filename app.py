@@ -182,11 +182,7 @@ if st.button("Submit MERF"):
     # ✅ Send email WITH attachments
     send_email_notification(data_dict, memo_file, matrix_file)
 
-    st.session_state.show_success = True
-
-    if "balloons_shown" not in st.session_state:
-        st.balloons()
-        st.session_state.balloons_shown = True
+    st.success("✅ MERF submitted successfully!")
 
 
 
