@@ -161,30 +161,77 @@ if st.button("Submit MERF"):
         memo_name,
         matrix_name
     ])
-    def load_sheet_data():
-    SCOPES = ['https://www.googleapis.com/auth/spreadsheets']
 
-    creds = service_account.Credentials.from_service_account_info(
-        st.secrets["gcp_service_account"],
-        scopes=SCOPES
-    )
-
-    client = gspread.authorize(creds)
-
-    sheet = client.open_by_key(
-        "1EZGjn7SX1MhFls_RV4LRt0lhHa1tvOdvK7w2LqUUVLE"
-    ).sheet1
-
-    records = sheet.get_all_records()
-
-    return pd.DataFrame(records)
-    # ✅ Send email WITH attachments
-    send_email_notification(data_dict, memo_file, matrix_file)
-
-    st.success("✅ MERF submitted successfully!")
+# ==========================
+# MERF CALENDAR DASHBOARD
+# ==========================
 
 st.divider()
 st.header("📅 MERF Calendar Dashboard")
+
+try:
+
+    df = load_sheet_data()
+
+    events = []
+
+    for _, row in df.iterrows():
+
+        try:
+
+            date_text = str(row["Dates"])
+
+            if "to" in date_text:
+
+                start_str, end_str = date_text.split("to")
+
+                start_date = datetime.strptime(
+                    start_str.strip(),
+                    "%B %d, %Y"
+                )
+
+                end_date = datetime.strptime(
+                    end_str.strip(),
+                    "%B %d, %Y"
+                )
+
+            else:
+
+                start_date = datetime.strptime(
+                    date_text.strip(),
+                    "%B %d, %Y"
+                )
+
+                end_date = start_date
+
+            events.append({
+                "title": row["Training Title"],
+                "start": start_date.strftime("%Y-%m-%d"),
+                "end": end_date.strftime("%Y-%m-%d")
+            })
+
+        except:
+            pass
+
+    calendar_options = {
+        "initialView": "dayGridMonth",
+        "headerToolbar": {
+            "left": "prev,next today",
+            "center": "title",
+            "right": "dayGridMonth,timeGridWeek,listWeek"
+        },
+        "height": 700
+    }
+
+    calendar(
+        events=events,
+        options=calendar_options,
+        key="merf_calendar"
+    )
+
+except Exception as e:
+
+    st.error(f"Calendar Error: {e}")
 
 
 # =============================
