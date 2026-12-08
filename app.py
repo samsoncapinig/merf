@@ -258,7 +258,7 @@ try:
         except:
             pass
             
-   calendar_options = {
+    calendar_options = {
         "initialView": "dayGridMonth",
         "headerToolbar": {
             "left": "prev,next today",
