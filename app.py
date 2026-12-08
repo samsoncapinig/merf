@@ -214,6 +214,38 @@ if st.button("Submit MERF"):
 st.divider()
 st.header("📅 Calendar Dashboard")
 
+# Responsive Calendar CSS
+st.markdown("""
+<style>
+.fc {
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .fc-toolbar {
+        flex-direction: column !important;
+        gap: 8px;
+    }
+
+    .fc-toolbar-chunk {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 1rem !important;
+        text-align: center;
+    }
+
+    .fc-button {
+        font-size: 0.75rem !important;
+        padding: 0.25rem 0.5rem !important;
+    }
+}
+</style>
+""", unsafe_allow_html=True)
+
 try:
 
     df = load_sheet_data()
@@ -249,23 +281,29 @@ try:
 
                 end_date = start_date
 
+            # Keep the ORIGINAL event format
             events.append({
                 "title": row["Training Title"],
                 "start": start_date.strftime("%Y-%m-%d"),
                 "end": end_date.strftime("%Y-%m-%d")
             })
 
-        except:
+        except Exception:
             pass
 
     calendar_options = {
         "initialView": "dayGridMonth",
+        "height": "auto",
+        "aspectRatio": 1.4,
+        "expandRows": True,
+        "stickyHeaderDates": True,
+        "dayMaxEvents": True,
+        "windowResize": True,
         "headerToolbar": {
             "left": "prev,next today",
             "center": "title",
             "right": "dayGridMonth,timeGridWeek,listWeek"
-        },
-        "height": 700
+        }
     }
 
     calendar(
@@ -275,7 +313,6 @@ try:
     )
 
 except Exception as e:
-
     st.error(f"Calendar Error: {e}")
 
 
