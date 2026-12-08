@@ -257,32 +257,16 @@ try:
 
         except:
             pass
-
-    calendar_options = {
-    "initialView": "dayGridMonth",
-    "headerToolbar": {
-        "left": "prev,next",
-        "center": "title",
-        "right": "dayGridMonth,timeGridWeek"
-    },
-    ""height": 700
-}
-    
-st.markdown("""
-<style>
-@media (max-width: 768px) {
-    .fc-header-toolbar {
-        flex-direction: column !important;
-        gap: 8px;
+            
+   calendar_options = {
+        "initialView": "dayGridMonth",
+        "headerToolbar": {
+            "left": "prev,next today",
+            "center": "title",
+            "right": "dayGridMonth,timeGridWeek,listWeek"
+        },
+        "height": 700
     }
-
-    .fc-toolbar-chunk {
-        display: flex;
-        justify-content: center;
-    }
-}
-</style>
-""", unsafe_allow_html=True)
 
     calendar(
         events=events,
