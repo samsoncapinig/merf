@@ -116,16 +116,16 @@ venue = st.text_input("Venue")
 dates = st.date_input("Inclusive Dates", [])
 
 qame_list = [
-    "Rose Ann B. Oliva",
-    "John Vergel B. Catalina",
-    "Amrone Abegaile Mae B. Borromeo",
-    "Zaida C. Mendoza",
-    "Glady Judd D. Perez",
-    "Genelyn Cristobal",
-    "John Berben A. Alcala",
-    "Mary Ann C. Andales",
-    "Arjie A. Señano",
-    "Vergil Angelo B. Catalina",
+    "Maam Rose Ann",
+    "Sir John Vergel",
+    "Maam Amrone Abegaile Mae",
+    "Maam Zaida",
+    "Maam Glady Judd",
+    "Maam Genelyn",
+    "Sir John Berben",
+    "Maam Mary Ann",
+    "Sir Arjie",
+    "Sir Vergil Angelo",
     "Others"
 ]
 
