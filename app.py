@@ -259,14 +259,15 @@ try:
             pass
 
     calendar_options = {
-        "initialView": "dayGridMonth",
-        "headerToolbar": {
-            "left": "prev,next today",
-            "center": "title",
-            "right": "dayGridMonth,timeGridWeek,listWeek"
-        },
-        "height": 700
-    }
+    "initialView": "dayGridMonth",
+    "headerToolbar": {
+        "left": "prev,next",
+        "center": "title",
+        "right": "dayGridMonth,timeGridWeek"
+    },
+    ""height": 700
+}
+    
 
     calendar(
         events=events,
