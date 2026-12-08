@@ -100,7 +100,15 @@ Teaching Related: {data['Teaching Related']}
 
 # 🔹 UI FORM
 st.image("logo.gif", width=1400)
-st.title("Monitoring and Evaluation Request Form (MERF)")
+st.markdown("""
+<h1 style="
+    text-align: center;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    margin-bottom: 0.5rem;
+">
+    Monitoring and Evaluation Request Form (MERF)
+</h1>
+""", unsafe_allow_html=True)
 
 program_owner = st.text_input("Program Owner")
 training_title = st.text_input("Training Title")
