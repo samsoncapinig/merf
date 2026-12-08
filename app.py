@@ -207,15 +207,50 @@ if st.button("Submit MERF"):
     """)
 
 
-# ==========================
-# MERF CALENDAR DASHBOARD
-# ==========================
+# =========================
+# CALENDAR DASHBOARD
+# =========================
 
 st.divider()
 st.header("📅 Calendar Dashboard")
 
-try:
+# Mobile/Desktop Responsive Calendar CSS
+st.markdown("""
+<style>
+.fc {
+    font-size: 0.9rem;
+}
 
+@media (max-width: 768px) {
+    .fc-toolbar {
+        flex-direction: column !important;
+        gap: 8px;
+    }
+
+    .fc-toolbar-chunk {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .fc {
+        font-size: 0.75rem;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 1rem !important;
+        text-align: center;
+    }
+
+    .fc-button {
+        padding: 0.2rem 0.4rem !important;
+        font-size: 0.75rem !important;
+    }
+}
+</style>
+""", unsafe_allow_html=True)
+
+try:
     df = load_sheet_data()
 
     events = []
@@ -223,11 +258,10 @@ try:
     for _, row in df.iterrows():
 
         try:
+            date_text = str(row["Dates"]).strip()
 
-            date_text = str(row["Dates"])
-
+            # Handle date ranges
             if "to" in date_text:
-
                 start_str, end_str = date_text.split("to")
 
                 start_date = datetime.strptime(
@@ -241,9 +275,8 @@ try:
                 )
 
             else:
-
                 start_date = datetime.strptime(
-                    date_text.strip(),
+                    date_text,
                     "%B %d, %Y"
                 )
 
@@ -252,30 +285,40 @@ try:
             events.append({
                 "title": row["Training Title"],
                 "start": start_date.strftime("%Y-%m-%d"),
-                "end": end_date.strftime("%Y-%m-%d")
+                "end": (end_date + timedelta(days=1)).strftime("%Y-%m-%d"),
+                "allDay": True
             })
 
-        except:
+        except Exception:
             pass
-            
+
+    # Responsive Calendar Settings
     calendar_options = {
         "initialView": "dayGridMonth",
+        "height": "auto",
+        "contentHeight": "auto",
+        "aspectRatio": 1.3,
+        "expandRows": True,
+        "stickyHeaderDates": True,
+        "windowResize": True,
+        "dayMaxEvents": True,
+        "navLinks": True,
+        "nowIndicator": True,
         "headerToolbar": {
             "left": "prev,next today",
             "center": "title",
             "right": "dayGridMonth,timeGridWeek,listWeek"
-        },
-        "height": 700
+        }
     }
 
-    calendar(
-        events=events,
-        options=calendar_options,
-        key="merf_calendar"
-    )
+    with st.container():
+        calendar(
+            events=events,
+            options=calendar_options,
+            key="merf_calendar"
+        )
 
 except Exception as e:
-
     st.error(f"Calendar Error: {e}")
 
 # =============================
